@@ -447,8 +447,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="./classroom.css?v=20260905">
 </head>
-<body>
+<body data-tool="progress">
   <main class="app">
     <header class="toolbar">
       <h1>番号マグネット進捗ボード</h1>
@@ -466,9 +467,9 @@
           <input id="stageTotal" type="number" min="2" max="8" value="2">
         </div>
         <button class="action apply" id="applyButton" type="button">反映</button>
-        <button class="action" id="fullscreenButton" type="button" title="全画面表示" aria-label="全画面表示">⛶</button>
-        <button class="action" id="undoButton" type="button" title="元に戻す" aria-label="元に戻す">↶</button>
-        <button class="action reset" id="resetButton" type="button" title="最初に戻す" aria-label="最初に戻す">↺</button>
+        <button class="action" id="fullscreenButton" type="button" title="全画面表示" aria-label="全画面表示">全画面</button>
+        <button class="action" id="undoButton" type="button" title="元に戻す" aria-label="元に戻す">1つ戻す</button>
+        <button class="action reset" id="resetButton" type="button" title="最初に戻す" aria-label="最初に戻す">リセット</button>
       </section>
     </header>
 
@@ -774,7 +775,7 @@
 
     function updateFullscreenButton() {
       const isFullscreen = Boolean(document.fullscreenElement) || pseudoFullscreen;
-      els.fullscreen.textContent = isFullscreen ? "□" : "⛶";
+      els.fullscreen.textContent = isFullscreen ? "全画面を終了" : "全画面";
       els.fullscreen.title = isFullscreen ? "全画面を終了" : "全画面表示";
       els.fullscreen.setAttribute("aria-label", els.fullscreen.title);
     }
@@ -911,3 +912,4 @@
   </script>
 </body>
 </html>
+
