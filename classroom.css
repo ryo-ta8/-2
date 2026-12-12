@@ -164,8 +164,7 @@ body[data-tool="progress"] .back-chip { box-shadow:none; }
  body[data-tool=progress] .stage {border:1px solid #93b5a5;border-radius:4px;background:#ffffff08}
  body[data-tool=progress] .stage-title {background:#153e2f;color:white;border:1px solid #9cbcaf;border-radius:3px;line-height:1.35;font-weight:700}
  body[data-tool=progress] .stage-count {color:#fff;font-variant-numeric:tabular-nums}
- body[data-tool=progress] .magnet {cursor:grab;box-shadow:0 1px 1px #15282166;font-variant-numeric:tabular-nums}
- body[data-tool=progress] .magnet:active {cursor:grabbing}
+ body[data-tool=progress] .magnet {cursor:pointer;touch-action:manipulation;font-variant-numeric:tabular-nums}
  body[data-tool=progress] .magnet:focus-visible {outline:3px solid #fed776;outline-offset:2px}
  body[data-tool=progress] .toolbar {border-bottom:1px solid #b7c9bf;border-radius:0}
  body[data-tool=progress] .action.reset {background:white;color:#9d302b;border:1px solid #c5a19c}
@@ -173,8 +172,41 @@ body[data-tool="progress"] .back-chip { box-shadow:none; }
 
 @media screen {
   body[data-tool=progress] .toolbar h1 {font-size:clamp(1.25rem,2.1vw,1.65rem)}
-  body[data-tool=progress] .stage .magnet {background:#fff2b8;border:1px solid #b6a871;color:#2a312e;box-shadow:none;font-weight:700}
-  body[data-tool=progress] .stage:last-child .magnet {background:#c7f0d8;color:#123f2a;border-color:#92c7a5}
+  /* Keep the rim inside the circle so the fullscreen grid can still fit every number. */
+  body[data-tool=progress] .stage .magnet {
+    --rim:#d5b962;
+    --depth:clamp(1px,calc(var(--magnet-size) * .07),4px);
+    background:#fff2b8;border:1px solid #c4ad64;color:#2a312e;font-weight:700;
+    padding:0 0 var(--depth);
+    box-shadow:inset 0 2px 0 #ffffffb3,inset 0 calc(-1 * var(--depth)) 0 var(--rim),0 2px 3px #10271f66;
+    transform:none;
+    transition:transform 80ms ease-out,box-shadow 80ms ease-out;
+  }
+  body[data-tool=progress] .stage:last-child .magnet {
+    --rim:#81be9c;background:#c7f0d8;color:#123f2a;border-color:#81b998;
+  }
+  body[data-tool=progress] .stage .magnet:active {
+    transform:translateY(calc(var(--depth) * .5));
+    box-shadow:inset 0 1px 2px #18291f30,inset 0 -1px 0 var(--rim);
+  }
+  body[data-tool=progress] .toolbar button.action:enabled,
+  body[data-tool=progress] .stage .back-chip:enabled {
+    --edge:#111d17;
+    box-shadow:inset 0 1px 0 #ffffff24,0 2px 0 var(--edge),0 3px 3px #122b2021;
+    transition:transform 80ms ease-out,box-shadow 80ms ease-out;
+  }
+  body[data-tool=progress] .toolbar button.action.apply:enabled {--edge:#123525}
+  body[data-tool=progress] .toolbar button.action.reset:enabled,
+  body[data-tool=progress] .stage .back-chip:enabled {--edge:#c5a19c}
+  body[data-tool=progress] .toolbar button.action:enabled:active,
+  body[data-tool=progress] .stage .back-chip:enabled:active {
+    transform:translateY(2px);box-shadow:inset 0 1px 2px #142f2230;
+  }
+}
+@media screen and (hover:hover) {
+  body[data-tool=progress] .stage .magnet:hover:not(:active) {filter:brightness(1.045)}
+}
+@media screen {
   body[data-tool=progress] .back-chip:disabled {visibility:hidden}
   body[data-tool=progress] .back-chip:enabled {border-radius:4px;color:#892e25}
 }
