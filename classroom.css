@@ -158,3 +158,18 @@ body[data-tool="progress"] .back-chip { box-shadow:none; }
   body[data-tool] { background:#fff; }
   body[data-tool] :is(.panel,.seat,.group-card,.round,.tableWrap) { box-shadow:none; }
 }
+
+
+@media screen {
+ body[data-tool=progress]{background:#f0f6fa;--ink:#17354d}
+ body[data-tool=progress] .toolbar{border-radius:14px;box-shadow:0 3px 14px #11375110}
+ body[data-tool=progress] .toolbar :is(input,button.action){border-radius:10px}
+ body[data-tool=progress] .action.apply{background:#08675d}
+ body[data-tool=progress] .board{background:linear-gradient(125deg,#13394a,#08665c);border-radius:16px;box-shadow:inset 0 0 0 4px #ffffff1f}
+ body[data-tool=progress] .stage{border-radius:12px;background:#ffffff0d;border-color:#ffffff60}
+ body[data-tool=progress] .stage-title{background:#092a38a8;border-radius:8px;color:#fff;font-weight:750}
+ body[data-tool=progress] .magnet{box-shadow:0 3px 0 #05192966,inset 0 -3px #09263818;cursor:grab;font-variant-numeric:tabular-nums}
+ body[data-tool=progress] .magnet:active{cursor:grabbing}
+ body[data-tool=progress] .magnet:focus-visible{outline:3px solid #ffe079}
+ body[data-tool=progress] .progress-bar{background:#098478}
+}
